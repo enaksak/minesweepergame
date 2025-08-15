@@ -22,7 +22,7 @@ void initialise_table();
 void print_undertable();
 void print_table();
 void place_mines();
-void verify_win_match();
+int verify_win_match();
 void explorer();
 int digging(int rows, int columns);
 
@@ -161,7 +161,7 @@ void place_mines(){
         {
             for ( p=-1; p <= 1; p++)
             {
-                if (undermatrix[i][j]==-1)
+                if (undermatrix[i][j]== -1)
                 {
                     if (undermatrix[rows+k][columns+p] != -1)
                     {
@@ -182,3 +182,78 @@ void place_mines(){
 
 
 }
+int digging(int rows,int columns){
+    int x=0;
+    if (undermatrix[rows][columns] == -1)
+    {
+        x=LOST;
+    }
+    else if (undermatrix[rows][columns] >0)
+    {
+        initmatrix[rows][columns]=('0'+undermatrix[rows][columns]);
+        x=verify_win_match();
+        x=CONTINUE;
+    }
+    else
+    {
+        explorer(rows,columns);
+    }
+    
+    
+    return x;
+}
+
+void explorer(int rows,int columns){
+        int i,j;
+        initmatrix[rows+i][columns+j]='0'+undermatrix[rows+i][columns+j];
+
+        for ( i = -1; i <= 1; i++)
+        {
+            for ( j = -1; j <=1; j++)
+            {
+                if (undermatrix[rows+i][columns+j]>0 && initmatrix[rows+i][columns+j]== '#')
+                {
+                    initmatrix[rows+i][columns+j]='0'+undermatrix[rows+i][columns+j];
+                }
+                else if (undermatrix[rows+i][columns+j]==0 && initmatrix[rows+i][columns+j]=='#')
+                
+                    explorer(rows+i,columns+j);
+                }
+                
+                
+            }
+            
+        }
+
+int verify_win_match(){
+    int i,j;
+    int y=0;
+    int status;
+    
+    for ( i = 1; i <=TABLE_SIZE; i++)
+    {
+        for ( j = 1; j <=TABLE_SIZE; j++)
+        {
+            if (initmatrix[i][j]=='D'){
+                if (undermatrix[i][j]==-1)
+                {
+                    y++;
+                }
+                
+            }
+        }
+        
+    }
+    if (y ==NORMAL)
+    {
+        status=WIN;
+
+    }
+    else
+    {
+        status=CONTINUE;
+    }
+    return status;
+}
+        
+
