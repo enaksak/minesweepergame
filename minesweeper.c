@@ -10,7 +10,10 @@
 #define CONTINUE 0
 
 //Variables Global
-int matrix[TABLE_SIZE+2][TABLE_SIZE+2];
+int undermatrix[TABLE_SIZE+2][TABLE_SIZE+2];
+
+char initmatrix[TABLE_SIZE+2][TABLE_SIZE+2];
+
 
 void create_undertable();
 void initialise_table();
@@ -26,9 +29,18 @@ int digging(int rows, int columns);
 
 int main(){
 
-    printf("MAYIN TARLASI OYUNUMUZA HOSGELDINIZ\n");
-    void create_undertable();
+    printf("\nMAYIN TARLASI OYUNUMUZA HOSGELDINIZ\n");
+    printf("\n");
+    create_undertable();
+    initialise_table();
+     print_table();
+   /* do
+    {
+        print_table();
 
+    } while (1);
+    
+*/
 
 
 
@@ -53,26 +65,78 @@ void create_undertable(){
     {
         for ( j = 0; j <= TABLE_SIZE+1; j++)  
         {
-            matrix[i][j]=0;
+            undermatrix[i][j]=0;
         }
 
         
     }
     for ( i = 0; i <= TABLE_SIZE+1 ; i++)
     {
-        matrix[i][0]=1;
-        matrix[i][TABLE_SIZE+1]=1;
+        undermatrix[i][0]=1;
+        undermatrix[i][TABLE_SIZE+1]=1;
 
     }
     for ( j = 0; j <= TABLE_SIZE; j++)
     {
-        matrix[0][j]=1;
-        matrix[TABLE_SIZE+1][j]=1;
+        undermatrix[0][j]=1;
+        undermatrix[TABLE_SIZE+1][j]=1;
     }
     num_mine=NORMAL;
-    place_mines();
+   // place_mines();
     
     
 
 
+}
+
+void initialise_table(){
+    int i,j;
+
+    for ( i = 0; i < TABLE_SIZE+1 ; i++)
+    {
+        for ( j = 0; j <= TABLE_SIZE+1; j++)  
+        {
+            initmatrix[i][j]='#';
+        }
+
+        
+    }
+    for ( i = 0; i <= TABLE_SIZE+1 ; i++)
+    {
+        initmatrix[i][0]='*';
+        initmatrix[i][TABLE_SIZE+1]='*';
+
+    }
+    for ( j = 0; j <= TABLE_SIZE; j++)
+    {
+        initmatrix[0][j]='*';
+        initmatrix[TABLE_SIZE+1][j]='*';
+    }
+}
+
+void print_table(){
+
+    int i,j;
+    for (i = 1; i <= TABLE_SIZE ; i++)
+    {
+        printf("%3d",i);
+    }
+    printf("\n");
+    for (  i = 1; i <= TABLE_SIZE ; i++)
+    {
+        for ( j = 1; j <= TABLE_SIZE; j++)
+        {
+            printf("%3c",initmatrix[i][j]);
+        }
+        printf("  |%d",i);
+        printf("\n");
+        
+    }
+    for ( i = 1; i <= TABLE_SIZE; i++)
+    {
+        printf("---");
+    }
+    
+    
+    
 }
