@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 
 #define TABLE_SIZE 8
@@ -13,6 +14,7 @@
 int undermatrix[TABLE_SIZE+2][TABLE_SIZE+2];
 
 char initmatrix[TABLE_SIZE+2][TABLE_SIZE+2];
+int num_mine;
 
 
 void create_undertable();
@@ -82,7 +84,7 @@ void create_undertable(){
         undermatrix[TABLE_SIZE+1][j]=1;
     }
     num_mine=NORMAL;
-   // place_mines();
+    place_mines();
     
     
 
@@ -139,4 +141,44 @@ void print_table(){
     
     
     
+}
+
+void place_mines(){
+    srand(time(NULL));
+    num_mine=NORMAL;
+    int i,j,k,p,rows,columns;
+
+    for ( i = 1; i <= num_mine; i++)
+    {
+        rows=1+rand()%TABLE_SIZE;
+        columns=1+rand()%TABLE_SIZE;
+        if (undermatrix[rows][columns] == -1)
+        {
+            i--;    
+        }
+        undermatrix[rows][columns]==-1;
+        for ( k = -1; k <= 1; k++)
+        {
+            for ( p=-1; p <= 1; p++)
+            {
+                if (undermatrix[i][j]==-1)
+                {
+                    if (undermatrix[rows+k][columns+p] != -1)
+                    {
+                        undermatrix[rows+k][columns+p]++;
+                    }
+                    
+                }
+                
+            }
+            
+        }
+        
+
+
+        
+    }
+    
+
+
 }
