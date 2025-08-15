@@ -14,13 +14,13 @@
 int undermatrix[TABLE_SIZE+2][TABLE_SIZE+2];
 
 char initmatrix[TABLE_SIZE+2][TABLE_SIZE+2];
-int num_mine;
+int num_mine,y=0;
+int d_count=0;
 
 
 void create_undertable();
 void initialise_table();
 void print_undertable();
-void print_table();
 void place_mines();
 int verify_win_match();
 void explorer();
@@ -30,30 +30,109 @@ int digging(int rows, int columns);
 
 
 int main(){
-
+    int row,column;
+    int ilerleme;
+    int yeniden;
+    char action;//Which letter?
     printf("\nMAYIN TARLASI OYUNUMUZA HOSGELDINIZ\n");
     printf("\n");
     create_undertable();
     initialise_table();
-     print_table();
-   /* do
+    
+   do
     {
-        print_table();
+        print_undertable();
+        printf("\n");
+        printf("Lutfen Su Formatta Giriniz: c,row,column  veya  d,row,column  veya  e,row,column\n");
+        scanf("%c,%d,%d",&action,&row,&column);
+        printf("\n");
+
+        if (action=='c')
+        {
+           ilerleme=digging(row,column);
+        }
+        else if (action == 'd')
+        {
+            if (num_mine >d_count)
+            {
+                d_count++;
+                initmatrix[row][column]='D';
+                ilerleme=verify_win_match();
+            }
+            
+        }
+        else if (action=='e')
+        {
+            if (d_count>0)
+            {
+                d_count--;
+            }
+            initmatrix[row][column]='#';
+            ilerleme=(row,column);
+        }
+        if (ilerleme == LOST)
+        {
+            printf("OYUNU KAYBETTINIZ!\n");
+            print_undertable();
+            printf("Oyunu Yeniden Oynamak Istiyor Musunuz? [1-Evet][0-Hayir]");
+            scanf("%d",&yeniden);
+            switch (yeniden)
+            {
+            case 0:
+                printf("Tesekkürler Gorusuruz\n");
+                break;
+
+            case 1:
+                d_count=0;
+                ilerleme=CONTINUE;
+                create_undertable();
+                initialise_table();
+                break;
+
+
+            
+            default:
+                printf("Yanlis Bir Deger Girdiniz!");
+                break;
+            }
+
+        }
+        if (ilerleme=WIN)
+        {
+            printf("BRAVO KAZANDINIZ!!!");
+            print_undertable();
+            printf("Oyunu Yeniden Oynamak Istiyor Musunuz? [1-Evet][0-Hayir]");
+            scanf("%d",&yeniden);
+            switch (yeniden)
+            {
+            case 0:
+                printf("Tesekkürler Gorusuruz\n");
+                break;
+
+            case 1:
+                d_count=0;
+                ilerleme=CONTINUE;
+                create_undertable();
+                initialise_table();
+                break;
+
+
+            
+            default:
+                printf("Yanlis Bir Deger Girdiniz!");
+                break;
+            }
+        }
+        
+        
+        
+        
+        
+
+
 
     } while (1);
     
-*/
-
-
-
-
-
-
-
-
-
-
-
 
 
     return 0;
@@ -116,7 +195,7 @@ void initialise_table(){
     }
 }
 
-void print_table(){
+void print_undertable(){
 
     int i,j;
     for (i = 1; i <= TABLE_SIZE ; i++)
@@ -145,8 +224,8 @@ void print_table(){
 
 void place_mines(){
     srand(time(NULL));
-    num_mine=NORMAL;
     int i,j,k,p,rows,columns;
+    num_mine=NORMAL;
 
     for ( i = 1; i <= num_mine; i++)
     {
@@ -157,11 +236,12 @@ void place_mines(){
             i--;    
         }
         undermatrix[rows][columns]==-1;
+        int i,j;
         for ( k = -1; k <= 1; k++)
         {
             for ( p=-1; p <= 1; p++)
             {
-                if (undermatrix[i][j]== -1)
+                if (undermatrix[rows][columns] == -1)
                 {
                     if (undermatrix[rows+k][columns+p] != -1)
                     {
@@ -227,7 +307,6 @@ void explorer(int rows,int columns){
 
 int verify_win_match(){
     int i,j;
-    int y=0;
     int status;
     
     for ( i = 1; i <=TABLE_SIZE; i++)
